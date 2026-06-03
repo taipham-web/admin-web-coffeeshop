@@ -48,7 +48,9 @@ export default function Chat() {
     
     // Initialize socket (use root for Vercel proxy)
     const socketUrl = import.meta.env.PROD ? undefined : 'http://103.72.99.67:5001';
-    socketRef.current = io(socketUrl);
+    socketRef.current = io(socketUrl, {
+      transports: import.meta.env.PROD ? ['polling'] : ['polling', 'websocket']
+    });
 
     socketRef.current.on('newMessageNotification', () => {
       fetchUsers(); // Refresh the list when a new message arrives
